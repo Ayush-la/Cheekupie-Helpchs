@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheekupie HelpCh 🥺 – Safe Breathing & Grounding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --warm-cream: #4a3a2a;
+            --warm-peach: #6b5344;
+            --warm-sand: #8b6f52;
+            --warm-terracotta: #c9825d;
+            --warm-rust: #d99868;
+            --soft-pink: #d4a574;
+            --soft-teal: #a8b5a8;
+            --text-dark: #f5ede3;
+            --text-soft: #d4c4b0;
+            --sage-green: #9ca89a;
+            --lavender: #a89fa8;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --glow: rgba(201, 130, 93, 0.6);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #3d302a 0%, #5a4a40 40%, #6b5344 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* FLOATING DECORATIVE ELEMENTS */
+        .floating-buddy {
+            position: fixed;
+            font-size: 60px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            animation: float-buddy 8s ease-in-out infinite;
+        }
+
+        .buddy-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .buddy-2 { top: 20%; right: 8%; animation-delay: 2s; }
+        .buddy-3 { bottom: 15%; left: 10%; animation-delay: 4s; }
+        .buddy-4 { bottom: 10%; right: 5%; animation-delay: 6s; }
+        .buddy-5 { top: 50%; left: 2%; animation-delay: 1s; }
+        .buddy-6 { top: 60%; right: 3%; animation-delay: 3s; }
+
+        @keyframes float-buddy {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            50% { transform: translateY(-20px) rotateZ(5deg); }
+        }
+
+        .breathing-buddy {
+            position: relative;
+            display: inline-block;
+            filter: drop-shadow(0 12px 35px rgba(201, 130, 93, 0.35));
+            transition: all 0.15s ease;
+            transform-origin: center bottom;
+        }
+
+        @keyframes breathe-dog-left {
+            0% { transform: scale(0.75) translateX(-60px) translateY(35px) scaleY(0.9); opacity: 0.5; }
+            10% { transform: scale(0.85) translateX(-50px) translateY(25px) scaleY(0.95); opacity: 0.65; }
+            25% { transform: scale(1.0) translateX(-35px) translateY(8px) scaleY(1); opacity: 0.85; }
+            40% { transform: scale(1.2) translateX(-15px) translateY(-15px) scaleY(1.08); opacity: 0.95; }
+            50% { transform: scale(1.28) translateX(-5px) translateY(-25px) scaleY(1.12); opacity: 1; }
+            60% { transform: scale(1.22) translateX(-12px) translateY(-20px) scaleY(1.1); opacity: 0.98; }
+            75% { transform: scale(1.05) translateX(-30px) translateY(0px) scaleY(1.02); opacity: 0.88; }
+            90% { transform: scale(0.88) translateX(-48px) translateY(22px) scaleY(0.96); opacity: 0.62; }
+            100% { transform: scale(0.75) translateX(-60px) translateY(35px) scaleY(0.9); opacity: 0.5; }
+        }
+
+        @keyframes breathe-bunny-left {
+            0% { transform: scale(0.7) translateX(-55px) translateY(40px) rotateZ(-3deg); opacity: 0.48; }
+            15% { transform: scale(0.88) translateX(-42px) translateY(20px) rotateZ(-1.5deg); opacity: 0.7; }
+            30% { transform: scale(1.05) translateX(-25px) translateY(0px) rotateZ(0deg); opacity: 0.9; }
+            45% { transform: scale(1.25) translateX(-8px) translateY(-22px) rotateZ(1.5deg); opacity: 0.97; }
+            50% { transform: scale(1.32) translateX(0px) translateY(-28px) rotateZ(2deg); opacity: 1; }
+            65% { transform: scale(1.15) translateX(-18px) translateY(-12px) rotateZ(1deg); opacity: 0.95; }
+            80% { transform: scale(0.92) translateX(-40px) translateY(15px) rotateZ(-1deg); opacity: 0.65; }
+            100% { transform: scale(0.7) translateX(-55px) translateY(40px) rotateZ(-3deg); opacity: 0.48; }
+        }
+
+        @keyframes breathe-bear-right {
+            0% { transform: scale(0.75) translateX(60px) translateY(35px) scaleY(0.9); opacity: 0.5; }
+            10% { transform: scale(0.85) translateX(50px) translateY(25px) scaleY(0.95); opacity: 0.65; }
+            25% { transform: scale(1.0) translateX(35px) translateY(8px) scaleY(1); opacity: 0.85; }
+            40% { transform: scale(1.2) translateX(15px) translateY(-15px) scaleY(1.08); opacity: 0.95; }
+            50% { transform: scale(1.28) translateX(5px) translateY(-25px) scaleY(1.12); opacity: 1; }
+            60% { transform: scale(1.22) translateX(12px) translateY(-20px) scaleY(1.1); opacity: 0.98; }
+            75% { transform: scale(1.05) translateX(30px) translateY(0px) scaleY(1.02); opacity: 0.88; }
+            90% { transform: scale(0.88) translateX(48px) translateY(22px) scaleY(0.96); opacity: 0.62; }
+            100% { transform: scale(0.75) translateX(60px) translateY(35px) scaleY(0.9); opacity: 0.5; }
+        }
+
+        @keyframes breathe-plush-right {
+            0% { transform: scale(0.7) translateX(55px) translateY(40px) rotateZ(3deg); opacity: 0.48; }
+            15% { transform: scale(0.88) translateX(42px) translateY(20px) rotateZ(1.5deg); opacity: 0.7; }
+            30% { transform: scale(1.05) translateX(25px) translateY(0px) rotateZ(0deg); opacity: 0.9; }
+            45% { transform: scale(1.25) translateX(8px) translateY(-22px) rotateZ(-1.5deg); opacity: 0.97; }
+            50% { transform: scale(1.32) translateX(0px) translateY(-28px) rotateZ(-2deg); opacity: 1; }
+            65% { transform: scale(1.15) translateX(18px) translateY(-12px) rotateZ(-1deg); opacity: 0.95; }
+            80% { transform: scale(0.92) translateX(40px) translateY(15px) rotateZ(1deg); opacity: 0.65; }
+            100% { transform: scale(0.7) translateX(55px) translateY(40px) rotateZ(3deg); opacity: 0.48; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c9825d 0%, #d99868 100%);
+            box-shadow: 0 15px 50px var(--glow), inset -5px -5px 15px rgba(0, 0, 0, 0.3), 0 0 40px rgba(201, 130, 93, 0.5);
+            animation: float 4s ease-in-out infinite, pulse-glow 2.5s ease-in-out infinite;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            color: var(--text-dark);
+        }
+
+        .header p {
+            font-size: 16px;
+            color: var(--text-soft);
+            margin-top: 12px;
+            font-weight: 300;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeIn 1s ease 0.3s both;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tab-btn {
+            padding: 14px 28px;
+            border: 2px solid transparent;
+            border-radius: 35px;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-dark);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(217, 113, 74, 0.25);
+            transform: translate(-50%, -50%);
+            transition: width 0.7s ease, height 0.7s ease;
+            z-index: -1;
+        }
+
+        .tab-btn:hover::before {
+            width: 350px;
+            height: 350px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.98);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px var(--shadow);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--warm-terracotta) 0%, var(--warm-rust) 100%);
+            color: var(--warm-cream);
+            border-color: var(--warm-rust);
+            box-shadow: 0 20px 50px var(--glow);
+            transform: translateY(-6px) scale(1.08);
+            animation: slideDown 0.5s ease;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.7s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.7s ease;
+        }
+
+        .fullscreen-breathing {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--warm-cream) 0%, var(--soft-pink) 50%, var(--warm-peach) 100%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            animation: fadeIn 0.5s ease;
+            overflow: hidden;
+        }
+
+        .fullscreen-breathing.active {
+            display: flex;
+        }
+
+        .breathing-backdrop {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at center, rgba(248, 156, 133, 0.1) 0%, rgba(139, 169, 153, 0.05) 50%, transparent 100%);
+            animation: breathe-backdrop 10s ease-in-out infinite;
+        }
+
+        @keyframes breathe-backdrop {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        .breathing-content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .breathing-title {
+            font-size: 48px;
+            color: var(--text-dark);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            margin-bottom: 20px;
+        }
+
+        .breathing-subtitle {
+            font-size: 20px;
+            color: var(--text-soft);
+            font-weight: 400;
+            max-width: 500px;
+        }
+
+        .giant-circle-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin: 0 auto;
+        }
+
+        .giant-rings {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .giant-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 4px solid rgba(106, 158, 188, 0.35);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: ring-pulse 8s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(106, 158, 188, 0.3), inset 0 0 15px rgba(106, 158, 188, 0.15);
+        }
+
+        .ring-1 { width: 500px; height: 500px; animation-delay: 0s; }
+        .ring-2 { width: 350px; height: 350px; animation-delay: 0.25s; }
+        .ring-3 { width: 200px; height: 200px; animation-delay: 0.5s; }
+
+        @keyframes ring-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.6) rotateZ(0deg); opacity: 0.08; filter: blur(0.5px); }
+            15% { transform: translate(-50%, -50%) scale(0.82) rotateZ(5deg); opacity: 0.25; filter: blur(0.3px); }
+            30% { transform: translate(-50%, -50%) scale(0.98) rotateZ(8deg); opacity: 0.45; filter: blur(0px); }
+            45% { transform: translate(-50%, -50%) scale(1.12) rotateZ(10deg); opacity: 0.7; filter: blur(0px); }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotateZ(12deg); opacity: 0.85; filter: blur(0px); }
+            65% { transform: translate(-50%, -50%) scale(1.05) rotateZ(8deg); opacity: 0.55; filter: blur(0px); }
+            80% { transform: translate(-50%, -50%) scale(0.88) rotateZ(3deg); opacity: 0.25; filter: blur(0.3px); }
+        }
+
+        .giant-breathing-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c9825d 0%, #d99868 100%);
+            box-shadow: 0 40px 100px var(--glow), inset -15px -15px 40px rgba(0, 0, 0, 0.2), 0 0 80px rgba(201, 130, 93, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #3d302a;
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            padding: 50px;
+            z-index: 10;
+            letter-spacing: 0.12em;
+            line-height: 1.6;
+        }
+
+        .breathing-phase {
+            font-size: 32px;
+            font-weight: 700;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .breathe-number {
+            display: inline-block;
+            font-size: 48px;
+            font-weight: 700;
+            animation: pop-number 0.5s ease-out forwards;
+        }
+
+        @keyframes pop-number {
+            0% { opacity: 1; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.3); }
+            100% { opacity: 0; transform: scale(0.8); }
+        }
+
+        .breathing-instruction {
+            font-size: 18px;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-top: 30px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .close-breathing-btn {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid var(--warm-terracotta);
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-breathing-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 1000px) {
+            .section-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+
+        .card {
+            background: rgba(42, 31, 26, 0.8);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(232, 149, 106, 0.2);
+            border: 2px solid rgba(232, 149, 106, 0.15);
+            backdrop-filter: blur(25px);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -60%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 149, 106, 0.1) 0%, transparent 70%);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .card:hover {
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px);
+        }
+
+        .card:hover::before {
+            top: -30%;
+            right: -30%;
+            opacity: 1;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--text-soft);
+            margin-bottom: 18px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-description {
+            font-size: 15px;
+            color: var(--text-soft);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .grounding-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .grounding-item {
+            background: linear-gradient(135deg, rgba(212, 197, 226, 0.25), rgba(197, 237, 232, 0.25));
+            border: 2px solid rgba(139, 169, 153, 0.4);
+            border-radius: 18px;
+            padding: 18px;
+            font-size: 14px;
+            color: var(--text-soft);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grounding-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(248, 156, 133, 0.3), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .grounding-item:hover::before { left: 100%; }
+        .grounding-item:nth-child(1) { animation-delay: 0.1s; }
+        .grounding-item:nth-child(2) { animation-delay: 0.2s; }
+        .grounding-item:nth-child(3) { animation-delay: 0.3s; }
+        .grounding-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .grounding-item:hover {
+            background: linear-gradient(135deg, rgba(212, 197, 226, 0.4), rgba(197, 237, 232, 0.4));
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .grounding-sense {
+            font-weight: 700;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        .muscle-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .muscle-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            background: rgba(248, 156, 133, 0.12);
+            border-radius: 14px;
+            border-left: 4px solid var(--warm-terracotta);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slideIn 0.6s ease backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .muscle-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 2.5s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .muscle-item:nth-child(1) { animation-delay: 0s; }
+        .muscle-item:nth-child(2) { animation-delay: 0.12s; }
+        .muscle-item:nth-child(3) { animation-delay: 0.24s; }
+        .muscle-item:nth-child(4) { animation-delay: 0.36s; }
+        .muscle-item:nth-child(5) { animation-delay: 0.48s; }
+
+        .muscle-item:hover {
+            background: rgba(248, 156, 133, 0.2);
+            transform: translateX(6px);
+        }
+
+        .muscle-item:hover::after {
+            opacity: 1;
+            animation: shine 1.2s ease-in-out;
+        }
+
+        .muscle-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            min-width: 100px;
+        }
+
+        .muscle-bar {
+            flex: 1;
+            height: 10px;
+            background: rgba(217, 113, 74, 0.25);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .muscle-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--warm-terracotta), var(--warm-rust));
+            width: 0%;
+            border-radius: 5px;
+            animation: fillProgress 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        .muscle-item:nth-child(1) .muscle-progress { animation-delay: 0s; }
+        .muscle-item:nth-child(2) .muscle-progress { animation-delay: 0.35s; }
+        .muscle-item:nth-child(3) .muscle-progress { animation-delay: 0.7s; }
+        .muscle-item:nth-child(4) .muscle-progress { animation-delay: 1.05s; }
+        .muscle-item:nth-child(5) .muscle-progress { animation-delay: 1.4s; }
+
+        @keyframes fillProgress { 0% { width: 0%; } 100% { width: 100%; } }
+        @keyframes shine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        .muscle-action {
+            font-size: 11px;
+            color: var(--text-soft);
+            min-width: 70px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 0.03em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.7s ease, height 0.7s ease;
+            z-index: -1;
+        }
+
+        .btn:active::before { width: 350px; height: 350px; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d97a5a 0%, #e8956a 100%);
+            color: #1a1410;
+            box-shadow: 0 15px 40px var(--glow);
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 55px var(--glow), 0 0 30px rgba(232, 149, 106, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(248, 156, 133, 0.18);
+            color: var(--warm-terracotta);
+            border: 2px solid var(--warm-terracotta);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(248, 156, 133, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(248, 156, 133, 0.4);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(212, 197, 226, 0.15), rgba(197, 237, 232, 0.15));
+            border-left: 4px solid var(--sage-green);
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 13px;
+            color: var(--text-soft);
+            line-height: 1.8;
+            margin-top: 20px;
+            animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+            position: relative;
+            z-index: 5;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            background: rgba(212, 197, 226, 0.2);
+            border-radius: 24px;
+            font-size: 13px;
+            color: var(--text-soft);
+            margin-bottom: 18px;
+            animation: slideDown 0.6s ease;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--sage-green);
+            animation: pulse 2.5s ease-in-out infinite;
+            box-shadow: 0 0 15px var(--sage-green);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 15px var(--sage-green); }
+            50% { opacity: 0.6; transform: scale(1.4); box-shadow: 0 0 25px var(--sage-green); }
+        }
+
+        .playful-message {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--warm-terracotta);
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--text-soft);
+            line-height: 1.7;
+            margin-top: 16px;
+            animation: slideIn 0.6s ease-out backwards;
+            position: relative;
+            z-index: 5;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        .playful-message strong {
+            color: var(--warm-terracotta);
+            font-weight: 700;
+        }
+
+        .playful-emoji {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 15px 50px var(--glow), 0 0 40px rgba(248, 156, 133, 0.4); }
+            50% { box-shadow: 0 15px 70px var(--glow), 0 0 60px rgba(248, 156, 133, 0.6); }
+        }
+
+        @media (max-width: 1000px) {
+            .breathing-title { font-size: 36px; }
+            .card { padding: 28px; }
+            .header h1 { font-size: 32px; }
+            .giant-circle-container { width: 380px; height: 380px; }
+            .giant-breathing-circle { width: 240px; height: 240px; font-size: 22px; }
+            .ring-1 { width: 320px; height: 320px; }
+            .ring-2 { width: 220px; height: 220px; }
+            .ring-3 { width: 120px; height: 120px; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 28px; }
+            .breathing-title { font-size: 28px; }
+            .card { padding: 20px; }
+            .section-grid { grid-template-columns: 1fr; }
+            .grounding-grid { grid-template-columns: 1fr; }
+            .giant-circle-container { width: 280px; height: 280px; }
+            .giant-breathing-circle { width: 180px; height: 180px; font-size: 18px; }
+            .ring-1 { width: 240px; height: 240px; }
+            .ring-2 { width: 160px; height: 160px; }
+            .ring-3 { width: 80px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-buddy buddy-1">🧸</div>
+    <div class="floating-buddy buddy-2">🐕</div>
+    <div class="floating-buddy buddy-3">🐰</div>
+    <div class="floating-buddy buddy-4">🧸</div>
+    <div class="floating-buddy buddy-5">🐕</div>
+    <div class="floating-buddy buddy-6">🐻</div>
+
+    <div id="fullscreenBreathing" class="fullscreen-breathing">
+        <div class="breathing-backdrop"></div>
+        <button class="close-breathing-btn" onclick="closeFullscreenBreathing()">✕</button>
+        <div class="breathing-content">
+            <div class="breathing-title">Breathe With Me</div>
+            <div class="breathing-subtitle">Follow the circle. Let your body guide you.</div>
+            
+            <div style="display: flex; justify-content: center; gap: 60px; align-items: flex-end; margin-bottom: 30px; flex-wrap: wrap; animation: fadeIn 0.8s ease; position: relative;">
+                <div class="breathing-buddy" style="font-size: 140px; animation: breathe-dog-left 8s cubic-bezier(0.42, 0, 0.58, 1) infinite;">🐕</div>
+                <div class="breathing-buddy" style="font-size: 120px; animation: breathe-bunny-left 8s cubic-bezier(0.42, 0, 0.58, 1) infinite 0.3s; margin-bottom: 20px;">🐰</div>
+                
+                <div style="position: relative;">
+                    <div class="giant-rings">
+                        <div class="giant-ring ring-1"></div>
+                        <div class="giant-ring ring-2"></div>
+                        <div class="giant-ring ring-3"></div>
+                    </div>
+                    <div class="giant-breathing-circle" id="giantCircle">
+                        <div id="breathingPhaseText" class="breathing-phase">Inhale</div>
+                        <div id="numberDisplay" style="font-size: 48px; font-weight: 700; min-height: 60px; display: flex; align-items: center; justify-content: center;"></div>
+                    </div>
+                </div>
+                
+                <div class="breathing-buddy" style="font-size: 140px; animation: breathe-bear-right 8s cubic-bezier(0.42, 0, 0.58, 1) infinite;">🐻</div>
+                <div class="breathing-buddy" style="font-size: 120px; animation: breathe-plush-right 8s cubic-bezier(0.42, 0, 0.58, 1) infinite 0.3s; margin-bottom: 20px;">🧸</div>
+            </div>
+
+            <div class="breathing-instruction" id="breathingInstruction">Breathe in through your nose...</div>
+            
+            <div style="margin-top: 40px; padding: 24px; background: rgba(255, 255, 255, 0.12); border-radius: 20px; backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.2); animation: slideUp 0.8s ease-out 0.5s both; max-width: 600px;">
+                <div style="font-size: 18px; color: var(--text-dark); font-weight: 600; margin-bottom: 12px; letter-spacing: 0.05em;">
+                    ✨ Hey Lavanya ✨
+                </div>
+                <div style="font-size: 16px; color: var(--text-soft); line-height: 1.8; font-weight: 500; letter-spacing: 0.02em;">
+                    It's gonna be alright, cheekupie. <br>
+                    Your body knows what to do. <br>
+                    I'm here breathing with you. <br>
+                    You're safe. You're strong. You're never alone. 🌸
+                </div>
+                <div style="margin-top: 16px; padding: 12px; background: rgba(248, 156, 133, 0.2); border-radius: 10px; font-size: 14px; color: var(--warm-terracotta); font-weight: 600; text-align: center; animation: slideUp 0.6s ease-out 0.7s both;">
+                    ⚡ P.S. Chijju Monster will eat you if you don't breathe! 👹
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-brand">
+                <div class="logo-circle">🌸</div>
+                <div>
+                    <h1>Cheekupie HelpCh 🥺</h1>
+                    <p>Breathing, grounding, and calm—right here, right now</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="panic">🌬️ Panic Relief</button>
+            <button class="tab-btn" data-tab="breathing">🫁 Breathing</button>
+            <button class="tab-btn" data-tab="grounding">🌍 Grounding</button>
+            <button class="tab-btn" data-tab="muscle">💪 Body Release</button>
+        </div>
+
+        <div id="panic" class="section active">
+            <div class="section-grid">
+                <div class="card">
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        Panic attack support
+                    </div>
+                    <div class="card-title">🚨 What's Happening?</div>
+                    <div class="card-description">
+                        A panic attack is your nervous system in "alarm mode." Your heart races, breathing quickens, and scary thoughts flood in. But—and this is important—it's not dangerous. It will peak and pass, usually within 5–10 minutes. You are safe, even though your body feels otherwise.
+                    </div>
+                    <div class="card-description" style="font-size: 13px; color: var(--warm-terracotta); font-weight: 600;">
+                        ✓ You're not going crazy<br>
+                        ✓ This will pass<br>
+                        ✓ Your body is scared, not broken
+                    </div>
+                    <div class="playful-message" style="animation-delay: 0.2s;">
+                        <span class="playful-emoji">👹</span> <strong>Lavanya!</strong> Chijju Monster's watching—breathe NOW or face the tickle monster! 😄
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🧘 Right Now, Try This</div>
+                    <div class="card-description">
+                        <strong>1. Find a quieter spot</strong> (bathroom, corner, or near a wall)<br><br>
+                        <strong>2. Hand on belly</strong> – Feel it rise and fall slowly<br><br>
+                        <strong>3. Follow the breathing guide</strong> to center yourself<br><br>
+                        <strong>4. Quiet reminder:</strong> "This is just a wave. It will pass."
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="startFullscreenBreathing('panic')">Start Calming Breath</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('panic').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+                    </div>
+
+                    <div class="playful-message" style="animation-delay: 0.2s;">
+                        <span class="playful-emoji">✨</span> <strong>Cheekupie,</strong> it's gonna be alright. Just breathe with me, yeah? Chijju Monster's actually a softie. 💕
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="breathing" class="section">
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-title">📖 Hyperventilation?</div>
+                    <div class="card-description">
+                        During anxiety, you might breathe fast and shallow from your chest. This causes dizziness, tingling, or "can't breathe" feelings—even though oxygen is fine. Slowing your breath tells your nervous system: you are safe.
+                    </div>
+                    <div class="info-box">
+                        <strong>Key fact:</strong> Breathing into your belly (diaphragm) is calming. Chest breathing (shallow, fast) keeps you anxious.
+                    </div>
+                    <div class="playful-message" style="animation-delay: 0.2s;">
+                        <span class="playful-emoji">🌸</span> <strong>Lavanya tip:</strong> Slow belly breathing = Chijju Monster stays friendly. Fast breathing = Chijju Monster gets cranky! Choose slow. 😊
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📍 Box Breathing (4–4–4–4)</div>
+                    <div class="card-subtitle">Steady the nervous system</div>
+                    <div class="card-description">
+                        Inhale 4s · Hold 4s · Exhale 4s · Pause 4s. Imagine a square—trace each corner as you breathe.
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="startFullscreenBreathing('box')">Start Box Breathing</button>
+                    </div>
+                    <div class="playful-message" style="animation-delay: 0.2s;">
+                        <span class="playful-emoji">📦</span> <strong>Lavanya's secret:</strong> The box never fails. 4 counts in, 4 out, and Chijju Monster loses all powers! 🧿
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⭐ 4–7–8 Calming Breath</div>
+                    <div class="card-subtitle">Deep relaxation</div>
+                    <div class="card-description">
+                        Inhale 4s · Hold 7s · Exhale 8s. The long exhale signals your body to relax deeply. Do this 3–4 times when your mind feels loud.
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="startFullscreenBreathing('478')">Start 4–7–8 Breath</button>
+                    </div>
+                    <div class="playful-message" style="animation-delay: 0.2s;">
+                        <span class="playful-emoji">😴</span> <strong>The ultimate move, cheekupie!</strong> Long exhales literally make Chijju Monster take a nap. Try it! 🌙
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">💡 Quick Tips</div>
+                    <div class="card-description">
+                        • Breathe in through your <strong>nose</strong>, out through your <strong>mouth</strong> (like fogging glass)<br><br>
+                        • Place hand on belly to feel it rise<br><br>
+                        • Start with 2–3 minutes, not more<br><br>
+                        • If you feel lightheaded, slow down or pause
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="grounding" class="section">
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-title">🌍 The 5–4–3–2–1 Ground</div>
+                    <div class="card-subtitle">Pull yourself back into the room</div>
+                    <div class="card-description">
+                        Panic pulls you into scary thoughts. Grounding pulls you back using your five senses. Go slowly through each step.
+                    </div>
+
+                    <div class="grounding-grid">
+                        <div class="grounding-item">
+                            <span class="grounding-sense">👁️ See</span>
+                            Find 5 things you can see. Name them quietly.
+                        </div>
+                        <div class="grounding-item">
+                            <span class="grounding-sense">✋ Touch</span>
+                            Notice 4 things you can feel right now.
+                        </div>
+                        <div class="grounding-item">
+                            <span class="grounding-sense">👂 Hear</span>
+                            Listen for 3 sounds around you.
+                        </div>
+                        <div class="grounding-item">
+                            <span class="grounding-sense">👃 Smell</span>
+                            Notice 2 things you can smell (or imagine).
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 24px; padding: 16px; background: rgba(248, 156, 133, 0.12); border-radius: 16px; animation: slideUp 0.7s ease-out 0.5s both;">
+                        <div style="font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px;">👅 Taste</div>
+                        <div style="font-size: 13px; color: var(--text-soft);">Notice 1 thing you can taste (or imagine something comforting).</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🪨 Tiny Grounding Ideas</div>
+                    <div class="card-description">Pick any that feel doable:</div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px;">
+                        <div style="padding: 14px; background: linear-gradient(135deg, rgba(197, 237, 232, 0.25), rgba(212, 197, 226, 0.25)); border-radius: 14px; border-left: 4px solid var(--soft-teal); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Cold water on wrists</strong>
+                            Run cold water on your wrists for 30s. Feel the temperature.
+                        </div>
+                        <div style="padding: 14px; background: linear-gradient(135deg, rgba(197, 237, 232, 0.25), rgba(212, 197, 226, 0.25)); border-radius: 14px; border-left: 4px solid var(--soft-teal); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0.1s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Hold something textured</strong>
+                            A key, ring, or rough stone. Describe it in detail.
+                        </div>
+                        <div style="padding: 14px; background: linear-gradient(135deg, rgba(197, 237, 232, 0.25), rgba(212, 197, 226, 0.25)); border-radius: 14px; border-left: 4px solid var(--soft-teal); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0.2s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Stomp your feet</strong>
+                            Feel the floor beneath you. Press down with all 10 toes.
+                        </div>
+                        <div style="padding: 14px; background: linear-gradient(135deg, rgba(197, 237, 232, 0.25), rgba(212, 197, 226, 0.25)); border-radius: 14px; border-left: 4px solid var(--soft-teal); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0.3s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Name what you see</strong>
+                            Point and name each colour in the room, one by one.
+                        </div>
+                        <div style="padding: 14px; background: linear-gradient(135deg, rgba(197, 237, 232, 0.25), rgba(212, 197, 226, 0.25)); border-radius: 14px; border-left: 4px solid var(--soft-teal); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0.4s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Imagine a safe place</strong>
+                            Picture somewhere calm you know well. What do you see, hear, smell?
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 20px;">
+                        The goal is to shift your attention from "scary thoughts" to "the room is real and I'm in it."
+                    </div>
+
+                    <div class="playful-message" style="animation-delay: 0.3s;">
+                        <span class="playful-emoji">🌍</span> <strong>Lavanya's grounding hack:</strong> When you're here, NOW, in this room—Chijju Monster can't reach you. You're SAFE. Always. 🛡️
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="muscle" class="section">
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-title">💪 Progressive Muscle Release</div>
+                    <div class="card-subtitle">Tension melts when you notice it</div>
+                    <div class="card-description">
+                        Anxiety clamps your muscles tight without you noticing. Progressive muscle relaxation means gently tensing and releasing muscle groups. It teaches your body the difference between "tight" and "soft."
+                    </div>
+
+                    <div class="muscle-groups">
+                        <div class="muscle-item">
+                            <div class="muscle-name">Hands & Fists</div>
+                            <div class="muscle-bar"><div class="muscle-progress"></div></div>
+                            <div class="muscle-action">5s hold</div>
+                        </div>
+                        <div class="muscle-item">
+                            <div class="muscle-name">Shoulders</div>
+                            <div class="muscle-bar"><div class="muscle-progress"></div></div>
+                            <div class="muscle-action">5s hold</div>
+                        </div>
+                        <div class="muscle-item">
+                            <div class="muscle-name">Face & Jaw</div>
+                            <div class="muscle-bar"><div class="muscle-progress"></div></div>
+                            <div class="muscle-action">5s hold</div>
+                        </div>
+                        <div class="muscle-item">
+                            <div class="muscle-name">Stomach</div>
+                            <div class="muscle-bar"><div class="muscle-progress"></div></div>
+                            <div class="muscle-action">5s hold</div>
+                        </div>
+                        <div class="muscle-item">
+                            <div class="muscle-name">Legs & Feet</div>
+                            <div class="muscle-bar"><div class="muscle-progress"></div></div>
+                            <div class="muscle-action">5s hold</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔄 How to Do It</div>
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+                        <div style="padding: 14px; background: rgba(248, 156, 133, 0.12); border-radius: 14px; border-left: 4px solid var(--warm-terracotta); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Step 1: Tense</strong>
+                            Squeeze fists tight for 5 seconds. Really squeeze.
+                        </div>
+                        <div style="padding: 14px; background: rgba(248, 156, 133, 0.12); border-radius: 14px; border-left: 4px solid var(--warm-terracotta); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0.1s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Step 2: Release</strong>
+                            Let go completely. Feel the difference—tight vs. soft.
+                        </div>
+                        <div style="padding: 14px; background: rgba(248, 156, 133, 0.12); border-radius: 14px; border-left: 4px solid var(--warm-terracotta); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0.2s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Step 3: Breathe</strong>
+                            Breathe out as you release each muscle group.
+                        </div>
+                        <div style="padding: 14px; background: rgba(248, 156, 133, 0.12); border-radius: 14px; border-left: 4px solid var(--warm-terracotta); font-size: 13px; color: var(--text-soft); animation: slideIn 0.6s ease-out 0.3s both;">
+                            <strong style="color: var(--text-dark); display: block; margin-bottom: 3px;">Step 4: Notice</strong>
+                            After release, rest for 10–15 seconds. Feel the heaviness, warmth, and softness.
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 20px;">
+                        <strong>Gentle reminder:</strong> If it hurts or feels wrong, stop. This should feel safe and kind to your body.
+                    </div>
+
+                    <div class="playful-message" style="animation-delay: 0.3s;">
+                        <span class="playful-emoji">💪</span> <strong>Real talk, cheekupie:</strong> Releasing tension = You getting stronger. Chijju Monster knows you're the REAL boss here. 👑
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.section');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.getAttribute('data-tab');
+                tabBtns.forEach(b => b.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(tabName).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        const breathingPatterns = {
+            panic: [
+                { phase: 'inhale', text: 'Inhale', count: 4, duration: 4, instruction: 'Breathe in through your nose...' },
+                { phase: 'exhale', text: 'Exhale', count: 6, duration: 6, instruction: 'Slowly breathe out...' },
+                { phase: 'pause', text: 'Pause', count: 0, duration: 2, instruction: 'Let your body rest...' }
+            ],
+            box: [
+                { phase: 'inhale', text: 'Inhale', count: 4, duration: 4, instruction: 'Breathe in for 4 counts...' },
+                { phase: 'hold', text: 'Hold', count: 0, duration: 4, instruction: 'Hold the breath gently...' },
+                { phase: 'exhale', text: 'Exhale', count: 4, duration: 4, instruction: 'Breathe out for 4 counts...' },
+                { phase: 'pause', text: 'Pause', count: 0, duration: 4, instruction: 'Pause before next cycle...' }
+            ],
+            478: [
+                { phase: 'inhale', text: 'Inhale', count: 4, duration: 4, instruction: 'Breathe in through your nose...' },
+                { phase: 'hold', text: 'Hold', count: 0, duration: 7, instruction: 'Hold the breath peacefully...' },
+                { phase: 'exhale', text: 'Exhale', count: 8, duration: 8, instruction: 'Long exhale through mouth...' }
+            ]
+        };
+
+        const circleAnimations = {
+            panic: `0% { transform: translate(-50%, -50%) scale(1); } 25% { transform: translate(-50%, -50%) scale(1.25); } 35% { transform: translate(-50%, -50%) scale(1.3); } 65% { transform: translate(-50%, -50%) scale(1.05); } 100% { transform: translate(-50%, -50%) scale(1); }`,
+            box: `0% { transform: translate(-50%, -50%) scale(1); } 12% { transform: translate(-50%, -50%) scale(1.25); } 25% { transform: translate(-50%, -50%) scale(1.3); } 50% { transform: translate(-50%, -50%) scale(1.3); } 62% { transform: translate(-50%, -50%) scale(1.15); } 75% { transform: translate(-50%, -50%) scale(1.08); } 100% { transform: translate(-50%, -50%) scale(1); }`,
+            478: `0% { transform: translate(-50%, -50%) scale(1); } 14% { transform: translate(-50%, -50%) scale(1.25); } 28% { transform: translate(-50%, -50%) scale(1.35); } 45% { transform: translate(-50%, -50%) scale(1.35); } 66% { transform: translate(-50%, -50%) scale(1.1); } 100% { transform: translate(-50%, -50%) scale(1); }`
+        };
+
+        let currentAnimationTimeout;
+
+        function startFullscreenBreathing(type) {
+            const overlay = document.getElementById('fullscreenBreathing');
+            const circle = document.getElementById('giantCircle');
+            const pattern = breathingPatterns[type];
+
+            overlay.classList.add('active');
+
+            const styleId = 'breathing-animation-style';
+            let style = document.getElementById(styleId);
+            if (!style) {
+                style = document.createElement('style');
+                style.id = styleId;
+                document.head.appendChild(style);
+            }
+            style.textContent = `@keyframes breathe-circle-${type} { ${circleAnimations[type]} } #giantCircle { animation: breathe-circle-${type} ${pattern.reduce((sum, step) => sum + step.duration, 0)}s ease-in-out infinite !important; }`;
+
+            let patternIndex = 0;
+
+            function displayNumbers(count, duration) {
+                const numberDisplay = document.getElementById('numberDisplay');
+                numberDisplay.innerHTML = '';
+
+                if (count === 0) {
+                    numberDisplay.textContent = '·';
+                    return;
+                }
+
+                const interval = (duration * 1000) / count;
+                for (let i = 1; i <= count; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.className = 'breathe-number';
+                        span.textContent = i;
+                        numberDisplay.innerHTML = '';
+                        numberDisplay.appendChild(span);
+                    }, interval * (i - 1));
+                }
+            }
+
+            function playBreathingStep() {
+                const step = pattern[patternIndex];
+                const phaseText = document.getElementById('breathingPhaseText');
+                const instruction = document.getElementById('breathingInstruction');
+
+                phaseText.textContent = step.text;
+                instruction.textContent = step.instruction;
+                displayNumbers(step.count, step.duration);
+
+                currentAnimationTimeout = setTimeout(() => {
+                    patternIndex = (patternIndex + 1) % pattern.length;
+                    playBreathingStep();
+                }, step.duration * 1000);
+            }
+
+            playBreathingStep();
+        }
+
+        function closeFullscreenBreathing() {
+            const overlay = document.getElementById('fullscreenBreathing');
+            overlay.classList.remove('active');
+            
+            if (currentAnimationTimeout) {
+                clearTimeout(currentAnimationTimeout);
+            }
+
+            const style = document.getElementById('breathing-animation-style');
+            if (style) {
+                style.textContent = '';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeFullscreenBreathing();
+            }
+        });
+    </script>
+</body>
+</html>
